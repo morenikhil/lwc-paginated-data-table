@@ -2,7 +2,8 @@
 
 An SLDS `lightning-datatable` wrapper for Salesforce Lightning Experience that adds **server-side sorting**, **pagination controls**, and **row selection events** — without owning any data-fetching logic itself. It is a fully **controlled component**: you pass it the current page of data and it tells you, via events, what the user wants next (sort by X, go to page N, select these rows). Your own LWC decides how to fetch that from Apex, REST, or anywhere else.
 
-![Architecture Diagram](paginated-data-table-architecture.svg)
+
+<img width="4500" height="3500" alt="Salesforce-Paginated-Data-Table" src="https://github.com/user-attachments/assets/826dfc16-af77-40ac-91d9-79231a559024" />
 
 ---
 
