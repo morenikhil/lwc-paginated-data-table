@@ -1,0 +1,20 @@
+.paginated-table-container {
+    min-height: 4rem;
+}
+
+.paginated-table-spinner {
+    z-index: 9000;
+}
+
+.paginated-table-footer {
+    border-top: 1px solid #e5e5e5;
+    margin-top: 0.5rem;
+}
+
+.paginated-table-page-size {
+    width: 9rem;
+}
+
+.paginated-table-page-status {
+    white-space: nowrap;
+}

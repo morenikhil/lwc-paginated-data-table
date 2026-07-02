@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Contacts" icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <c-paginated-data-table
+                columns={columns}
+                data={data}
+                key-field="id"
+                total-records={totalRecords}
+                page-size={pageSize}
+                current-page={currentPage}
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                is-loading={isLoading}
+                error-message={errorMessage}
+                selected-rows={selectedRows}
+                empty-state-message="No contacts found."
+                onsort={handleSort}
+                onpagechange={handlePageChange}
+                onrowselection={handleRowSelection}
+                onrowaction={handleRowAction}>
+            </c-paginated-data-table>
+        </div>
+    </lightning-card>
+</template>

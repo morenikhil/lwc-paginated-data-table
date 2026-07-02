@@ -1,0 +1,100 @@
+<template>
+    <div class="slds-is-relative paginated-table-container">
+        <template lwc:if={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading records"
+                size="medium"
+                class="paginated-table-spinner">
+            </lightning-spinner>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div
+                class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error slds-m-bottom_small"
+                role="alert">
+                <lightning-icon
+                    icon-name="utility:error"
+                    alternative-text="Error"
+                    variant="inverse"
+                    size="x-small"
+                    class="slds-m-right_x-small">
+                </lightning-icon>
+                <h2 class="slds-inline_icon-text">{errorMessage}</h2>
+            </div>
+        </template>
+
+        <template lwc:if={isEmpty}>
+            <div class="slds-illustration slds-illustration_small slds-p-around_medium slds-text-align_center">
+                <lightning-icon
+                    icon-name="utility:open_folder"
+                    size="medium"
+                    class="slds-m-bottom_small">
+                </lightning-icon>
+                <p class="slds-text-body_regular slds-text-color_weak">{emptyStateMessage}</p>
+            </div>
+        </template>
+        <template lwc:else>
+            <lightning-datatable
+                key-field={keyField}
+                data={data}
+                columns={columns}
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                selected-rows={selectedRows}
+                hide-checkbox-column={hideCheckboxColumn}
+                max-row-selection={maxRowSelection}
+                onsort={handleSort}
+                onrowselection={handleRowSelection}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </template>
+    </div>
+
+    <footer class="slds-grid slds-grid_align-spread slds-wrap slds-p-top_small paginated-table-footer">
+        <div class="slds-col slds-text-body_small slds-text-color_weak slds-p-vertical_x-small">
+            {rangeText}
+        </div>
+        <div class="slds-col slds-grid slds-grid_vertical-align-center slds-shrink-none">
+            <div class="slds-m-right_small paginated-table-page-size">
+                <lightning-combobox
+                    variant="label-hidden"
+                    label="Records per page"
+                    value={pageSizeStringValue}
+                    options={pageSizeSelectOptions}
+                    onchange={handlePageSizeChange}>
+                </lightning-combobox>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:jump_to_left"
+                alternative-text="First page"
+                title="First page"
+                disabled={isFirstPage}
+                onclick={handleFirst}>
+            </lightning-button-icon>
+            <lightning-button-icon
+                icon-name="utility:chevronleft"
+                alternative-text="Previous page"
+                title="Previous page"
+                disabled={isFirstPage}
+                onclick={handlePrevious}>
+            </lightning-button-icon>
+            <span class="slds-p-horizontal_small slds-text-body_small paginated-table-page-status">
+                {pageStatusText}
+            </span>
+            <lightning-button-icon
+                icon-name="utility:chevronright"
+                alternative-text="Next page"
+                title="Next page"
+                disabled={isLastPage}
+                onclick={handleNext}>
+            </lightning-button-icon>
+            <lightning-button-icon
+                icon-name="utility:jump_to_right"
+                alternative-text="Last page"
+                title="Last page"
+                disabled={isLastPage}
+                onclick={handleLast}>
+            </lightning-button-icon>
+        </div>
+    </footer>
+</template>
